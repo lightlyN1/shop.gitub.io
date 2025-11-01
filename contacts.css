@@ -1,0 +1,19 @@
+.contacts{
+    width: 500px;
+    height: 600px;
+    background: linear-gradient();
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    border-radius: 30px;
+    box-shadow: 0px 0px 20px 20px rgb(179, 169, 269);
+    position: absolute;
+    left: 30%;
+    top: 15%;
+}
+.main h1{
+    color: lime;
+    margin-bottom: 10px;
+    font-size: 2em;
+}

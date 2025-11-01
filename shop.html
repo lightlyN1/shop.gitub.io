@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Демо Bootstrap</title>
+    <link rel="stylesheet" href="contacts.html">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Мой Магазин</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="shop.html">Главная</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Каталог</a></li>
+            <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li>
+          </ul>
+          <form class="d-flex">
+            <input class="form-control me-2" type="search" placeholder="Поиск товаров" id="searchInput">
+            <button class="btn btn-outline-light" type="submit">Поиск</button>
+          </form>
+          <button class="btn btn-light ms-2" id="cartBtn">Корзина <span id="cartCount">0</span></button>
+          <!-- ОШИБКА: Была незакрытая кнопка и отсутствовал id для счетчика корзины -->
+        </div>
+      </div>
+    </nav>
+
+    <div id="carouselExample" class="carousel slide">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="https://avatars.mds.yandex.net/i?id=923304f9305f667a46dd1d7a640c059c_l-9230514-images-thumbs&n=13" class="d-block w-100" alt="...">
+        </div>
+        <div class="carousel-item">
+          <img src="https://avatars.mds.yandex.net/i?id=d5f238ae41751b1b01d182827deda4b2_l-4010901-images-thumbs&n=13" class="d-block w-100" alt="...">
+        </div>
+        <div class="carousel-item">
+          <img src="https://avatars.mds.yandex.net/i?id=35a506babc5891f195dc264cb536629f_l-4298842-images-thumbs&n=13" class="d-block w-100" alt="...">
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Предыдущий</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Следующий</span>
+      </button>
+    </div>
+
+    <div class="container mt-4">
+      <div class="row mb-3">
+        <div class="col-md-3">
+          <select class="form-select" id="priceFilter">
+            <option value="">Все цены</option>
+            <option value="0-500">До 500 рублей</option>
+            <option value="500-1000">500-1000 руб.</option> <!-- ОШИБКА: Было "500-100 руб." -->
+            <option value="1000+">Более 1000 руб.</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row" id="productGrid">
+        <!-- ОШИБКА: Не было контейнера для продуктов -->
+        <div class="col-md-4 mb-4">
+          <div class="card">
+            <img src="https://avatars.mds.yandex.net/i?id=562887b1d763ca9c2a4062c555a328a6e36dd0b9-5879651-images-thumbs&n=13" class="card-img-top" alt="Аркана на Пуджа">
+            <div class="card-body">
+              <h5 class="card-title showDetails" style="cursor: pointer;">Аркана на Пуджа</h5> <!-- ОШИБКА: Добавлен класс showDetails и data-price -->
+              <p class="card-text">Пудж пенит</p>
+              <button class="btn btn-primary addToCart" data-product="Аркана на Пуджа" data-price="2500">Купить аркану 2500</button>
+              <!-- ОШИБКА: Была ссылка вместо кнопки, добавлены data-атрибуты -->
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+          <div class="card">
+            <img src="https://avatars.mds.yandex.net/i?id=cf326c429545e91489a0b1d1abdf11eab4e614c5-12011291-images-thumbs&n=13" class="card-img-top" alt="Аркана на СФ">
+            <div class="card-body">
+              <h5 class="card-title showDetails" style="cursor: pointer;">Аркана на СФ</h5> <!-- ОШИБКА: Добавлен класс showDetails и data-price -->
+              <p class="card-text">СФ пенит</p>
+              <button class="btn btn-primary addToCart" data-product="Аркана на СФ" data-price="1900">Купить аркану 1900</button>
+              <!-- ОШИБКА: Была ссылка вместо кнопки, добавлены data-атрибуты -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно -->
+    <div class="modal fade" id="productModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalTitle">Детали товара</h5> <!-- ОШИБКА: Было id="modal-title" -->
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" id="modalBody"> <!-- ОШИБКА: Было id="modal-body" -->
+            <p>Основной текст</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+            <button type="button" class="btn btn-primary" id="buyBtn">Купить</button> <!-- ОШИБКА: Было id="buy" -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
+    <script>
+      // Инициализация корзины
+      let cart = JSON.parse(localStorage.getItem('cart')) || []; // ОШИБКА: Было card вместо cart
+      document.getElementById('cartCount').textContent = cart.length;
+
+      // Модальное окно с деталями товара
+      document.querySelectorAll('.showDetails').forEach(title => {
+        title.addEventListener('click', function(){
+          const productName = this.textContent;
+          const price = this.nextElementSibling.nextElementSibling.dataset.price; // ОШИБКА: Исправлен поиск цены
+          
+          document.getElementById('modalTitle').textContent = productName;
+          document.getElementById('modalBody').innerHTML = `Цена: ${price} руб. <br> "Это супер товар!"`;
+          
+          // ОШИБКА: Было bootstrapрр.Modal с опечаткой
+          var myModal = new bootstrap.Modal(document.getElementById('productModal'));        
+          myModal.show();
+        });
+      });
+
+      // Обработчик покупки в модальном окне
+      document.getElementById('buyBtn').addEventListener('click', function(){ // ОШИБКА: Было byBtn вместо buyBtn
+        alert('Товар куплен! Спасибо!');
+      });
+
+      // Фильтр по цене
+      document.getElementById('priceFilter').addEventListener('change', function(){ // ОШИБКА: Было click вместо change
+        const filter = this.value;
+        const cards = document.querySelectorAll('#productGrid .card');
+        
+        cards.forEach(card => {
+          const price = parseInt(card.querySelector('.addToCart').dataset.price);
+          let show = false;
+          
+          if (filter === '') {
+            show = true;
+          } else if (filter === '0-500' && price <= 500) {
+            show = true;
+          } else if (filter === '500-1000' && price >= 500 && price <= 1000) { // ОШИБКА: Не было этого условия
+            show = true;
+          } else if (filter === '1000+' && price > 1000) {
+            show = true;
+          }
+          
+          // ОШИБКА: Было обращение к parentElement
+          card.parentElement.style.display = show ? 'block' : 'none';
+        });
+      });
+
+      // Добавление в корзину
+      document.querySelectorAll('.addToCart').forEach(btn => { // ОШИБКА: Было addToCard вместо addToCart
+        btn.addEventListener('click', function(){
+          const product = this.dataset.product;
+          const price = parseInt(this.dataset.price);
+          
+          cart.push({product, price});
+          localStorage.setItem('cart', JSON.stringify(cart));
+          document.getElementById('cartCount').textContent = cart.length;
+          alert(`${product} добавлен в корзину`);
+        });
+      });
+
+      // Просмотр корзины
+      document.getElementById('cartBtn').addEventListener('click', function(){
+        if (cart.length === 0){
+          alert('Корзина пустая!'); // ОШИБКА: Было "корзина пустая!"
+        } else {
+          let total = cart.reduce((sum, item) => sum + item.price, 0);
+          alert(`В корзине: ${cart.map(item => item.product).join(', ')} \nИтого: ${total} руб.`);
+        }
+      });
+    </script>
+  </body>
+</html>
